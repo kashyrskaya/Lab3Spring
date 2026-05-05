@@ -11,7 +11,6 @@ public class MagicalWordValidator implements ConstraintValidator<MagicalWord, St
 
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
-        // If the field is null or empty, we let other annotations (like @NotBlank) handle it.
         if (value == null || value.trim().isEmpty()) {
             return true; 
         }

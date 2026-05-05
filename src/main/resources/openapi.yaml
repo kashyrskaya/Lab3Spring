@@ -16,7 +16,7 @@ paths:
           schema:
             type: integer
         - in: header
-          name: X-Alchemist-ID
+          name: Alchemist-ID
           schema:
             type: string
       responses:
@@ -25,7 +25,7 @@ paths:
     post:
       parameters:
         - in: header
-          name: X-Alchemist-ID
+          name: Alchemist-ID
           required: true
           schema:
             type: string
@@ -57,7 +57,7 @@ paths:
       summary: Update a potion
       parameters:
         - in: header
-          name: X-Alchemist-ID
+          name: Alchemist-ID
           required: true
           schema:
             type: string
@@ -79,7 +79,7 @@ paths:
       summary: Delete a potion
       parameters:
         - in: header
-          name: X-Alchemist-ID
+          name: Alchemist-ID
           required: true
           schema:
             type: string

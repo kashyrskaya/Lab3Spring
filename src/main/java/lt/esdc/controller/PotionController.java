@@ -32,11 +32,10 @@ public class PotionController {
     @GetMapping
     public ResponseEntity<DataResponse<List<Potion>>> getAllPotions(
             @RequestParam(required = false, defaultValue = "0") int minPower,
-            @RequestHeader(value = "X-Alchemist-ID", required = false) String alchemistId) {
+            @RequestHeader(value = "Alchemist-ID", required = false) String alchemistId) {
         
         List<Potion> potions = service.getAllPotions();
-        
-        // Simple filter to demonstrate the query parameter usage
+
         if (minPower > 0) {
             potions = potions.stream().filter(p -> p.getPowerLevel() >= minPower).toList();
         }
@@ -61,7 +60,7 @@ public class PotionController {
     // Requirement: Pass parameter via request body
     @PostMapping
     public ResponseEntity<DataResponse<Potion>> createPotion(
-            @RequestHeader(value = "X-Alchemist-ID") String alchemistId,
+            @RequestHeader(value = "Alchemist-ID") String alchemistId,
             @RequestBody @Valid Potion potion) {
         potion.setAlchemistId(alchemistId);
         Potion created = service.createPotion(potion);
@@ -71,7 +70,7 @@ public class PotionController {
     // Requirement: PUT /rates/{currency} -> PUT /potions/{code}
     @PutMapping("/{code}")
     public ResponseEntity<DataResponse<Potion>> updatePotion(
-            @RequestHeader(value = "X-Alchemist-ID") String alchemistId,
+            @RequestHeader(value = "Alchemist-ID") String alchemistId,
             @PathVariable @Pattern(regexp = "^[A-Z]{3}$") String code,
             @RequestBody @Valid Potion potion) {
         Potion updated = service.updatePotion(code, potion, alchemistId);
@@ -81,7 +80,7 @@ public class PotionController {
     // Requirement: DELETE /rates/{currency} -> DELETE /potions/{code}
     @DeleteMapping("/{code}")
     public ResponseEntity<DataResponse<String>> deletePotion(
-            @RequestHeader(value = "X-Alchemist-ID") String alchemistId,
+            @RequestHeader(value = "Alchemist-ID") String alchemistId,
             @PathVariable @Pattern(regexp = "^[A-Z]{3}$") String code) {
         service.deletePotion(code, alchemistId);
         return ResponseEntity.ok(new DataResponse<>("Potion " + code + " deleted successfully.", 1));

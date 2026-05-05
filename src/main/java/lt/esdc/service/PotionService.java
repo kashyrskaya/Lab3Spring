@@ -6,7 +6,7 @@ import lt.esdc.exception.PotionNotFoundException;
 import lt.esdc.exception.NotYourPotionException;
 import lt.esdc.exception.RandomExplosionException;
 import lt.esdc.model.Potion;
-import lt.esdc.repository.PotionRepository;
+import lt.esdc.repository.PotionDao;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,10 +14,12 @@ import java.util.List;
 @Service
 public class PotionService {
 
-    private final PotionRepository repository;
+    private final PotionDao repository;
+    private final AlchemistService alchemistService;
 
-    public PotionService(PotionRepository repository) {
+    public PotionService(PotionDao repository, AlchemistService alchemistService) {
         this.repository = repository;
+        this.alchemistService = alchemistService;
     }
 
     public List<Potion> getAllPotions() {
@@ -34,6 +36,7 @@ public class PotionService {
     }
 
     public Potion createPotion(Potion potion) {
+        alchemistService.getAlchemistById(potion.getAlchemistId());
         // Requirement: 400 error when trying to create an already existing object
         if (repository.existsById(potion.getCode())) {
             throw new PotionAlreadyExistsException("Potion with code " + potion.getCode() + " already exists!");
@@ -49,8 +52,8 @@ public class PotionService {
             throw new NotYourPotionException("You cannot modify a potion that belongs to another alchemist!");
         }
 
-        potion.setCode(code); // Ensure the code matches the path variable
-        potion.setAlchemistId(alchemistId); // Prevent erasure of the alchemist ID
+        potion.setCode(code);
+        potion.setAlchemistId(alchemistId);
         return repository.save(potion);
     }
 
